@@ -1,0 +1,1071 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <meta name="description"
+        content="Portfolio của Khang Mai">
+    <meta name="keywords"
+        content="Nhân viên thiết kế">
+    <meta name="google-site-verification" content="Jbr4UJR7P2eqGWwiJdUdpR5sEaJtNx00JpQeETogrLI" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root {
+            --primary-color: #db34db;
+            --secondary-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+        }
+
+        /* Custom Cursor Styles */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: rgba(219, 52, 219, 0.7);
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(219, 52, 219, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+        }
+
+        /* Cursor effects on hover */
+        .btn:hover~.cursor,
+        a:hover~.cursor,
+        button:hover~.cursor {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(219, 52, 219, 0.9);
+        }
+
+        .btn:hover~.cursor-follower,
+        a:hover~.cursor-follower,
+        button:hover~.cursor-follower {
+            transform: translate(-50%, -50%) scale(0.5);
+            border-color: rgba(219, 52, 219, 0.8);
+        }
+
+        /* Hide cursor on touch devices */
+        @media (hover: none) {
+
+            .cursor,
+            .cursor-follower {
+                display: none;
+            }
+        }
+	  body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+            cursor: none;
+        }
+
+        .navbar {
+            background-color: var(--secondary-color);
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(44, 62, 80, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 5px;
+            font-weight: 500;
+            padding: 8px 15px !important;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(205, 52, 219, 0.9) !important;
+            border-radius: 4px;
+        }
+
+        #home {
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .img-fluid {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .img-fluid:hover {
+            border-radius: 50px;
+            box-shadow: 0 0 50px rgba(219, 52, 219, 0.7);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .text-custom-purple {
+            color: #db34db !important;
+            transition: text-shadow 0.3s ease;
+        }
+
+        .text-custom-purple:hover,
+        .text-custom-purple:focus,
+        .text-custom-purple:active {
+            text-shadow: 0 0 5px #ffffff, 0 0 10px #f701ff, 0 0 15px #db34db, 0 0 20px #db34db;
+        }
+
+        /* PORTOFOLIO */
+        .portofolio-item {
+            margin-bottom: 0px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgb(223, 102, 247);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .portofolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px rgb(151, 28, 175);
+        }
+
+        .portofolio-image-container {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 8/8;
+            background-color: #f5f5f5;
+        }
+
+        .portofolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .portofolio-item:hover .portofolio-img {
+            transform: scale(1.03);
+        }
+
+        .portofolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(205, 52, 219, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .portofolio-item:hover .portofolio-overlay {
+            opacity: 1;
+        }
+
+        .portofolio-img::before {
+            content: "No Image Available";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #eee;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .portofolio-filter-buttons .btn-primary {
+            margin: 0.25rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .portofolio-filter-buttons .btn-primary.active {
+            background-color: #9e3b9e;
+            box-shadow: 0 0 10px rgba(219, 52, 219, 0.5);
+        }
+
+        /* END PORTOFOLIO STYLES */
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        .form-control {
+            border-radius: 0;
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary.active {
+            background-color: #bd22bd;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgb(182, 54, 241);
+        }
+
+        .btn-primary.active {
+            background-color: var(--primary-color);
+        }
+
+        .btn-primary.active:hover {
+            background-color: #9e3b9e;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 30px 0;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover,
+        .social-icon:focus {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 3px solid white;
+            z-index: 1;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Skills Section */
+        .skill-card {
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-list {
+            list-style-type: none;
+            padding-left: 0;
+            text-align: left;
+        }
+
+        .skill-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .skill-list li.has-bullet:before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .skill-header {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin: 1rem 0 0.5rem 0;
+            padding-left: 0 !important;
+        }
+	
+        /* Responsive adjustments */
+        @media (max-width: 1199.98px) {
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+
+            #home {
+                text-align: center;
+                padding-top: 100px;
+                padding-bottom: 60px;
+            }
+
+            #home .display-4 {
+                font-size: 2.5rem;
+            }
+
+            #home .col-lg-6:last-child {
+                margin-top: 40px;
+            }
+
+            .skill-list li {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            #home .display-4 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation for scroll reveal */
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+        }
+
+        .active.fade-bottom {
+            animation: fade-bottom 1s ease;
+        }
+
+        .active.fade-left {
+            animation: fade-left 1s ease;
+        }
+
+        .active.fade-right {
+            animation: fade-right 1s ease;
+        }
+
+        @keyframes fade-bottom {
+            0% {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade-left {
+            0% {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade-right {
+            0% {
+                transform: translateX(50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+  <!-- Custom Cursor Elements -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#">Khang Mai</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about" @click="setActive('about')"
+                                :class="{active: activeSection === 'about'}">Giới thiệu</a>
+							 </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#skills" @click="setActive('skills')"
+                                :class="{active: activeSection === 'skills'}">Kĩ năng</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#portofolio" @click="setActive('portofolio')"
+                                :class="{active: activeSection === 'portofolio'}">Dự án</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#experience" @click="setActive('experience')"
+                                :class="{active: activeSection === 'experience'}">Kinh nghiệm</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact" @click="setActive('contact')"
+                                :class="{active: activeSection === 'contact'}">Liên hệ</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+		 <!-- Home Section -->
+        <section id="home" class="d-flex align-items-center">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 reveal fade-left" :class="{active: activeSection === 'home'}">
+                        <h4 class="text-custom-purple">Xin chào, tôi là</h4>
+                        <h1 class="display-4 fw-bold mb-4">Khang Mai</h1>
+                        <h5 class="mb-4">Tôi là một designer sáng tạo, đam mê mang đến những thiết kế hiện đại, tinh tế và giàu tính ứng dụng. Tôi có kinh nghiệm trong thiết kế đồ họa, giao diện web và xây dựng nhận diện thương hiệu, luôn chú trọng vào trải nghiệm người dùng và giá trị thẩm mỹ. Với tinh thần học hỏi và sự tỉ mỉ trong từng chi tiết, tôi mong muốn mang lại những sản phẩm vừa đẹp mắt vừa hiệu quả.</h5>
+                        <div class="d-flex flex-wrap">
+                            <a href="#contact" class="btn btn-primary me-2 mb-2">Liên hệ</a>
+                            <a href="#portofolio" class="btn btn-outline-light mb-2">Khám phá sản phẩm</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center mt-5 mt-lg-0 reveal fade-right"
+                        :class="{active: activeSection === 'home'}">
+                        <img src="img/ava3.jpg" alt="Duy Khang"
+                            class="img-fluid" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+		 <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header text-center reveal fade-bottom" :class="{active: activeSection === 'about'}">
+                    <h2>GIỚI THIỆU</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 about-content reveal fade-left" :class="{active: activeSection === 'about'}">
+                        <h3 class="mb-4">Đôi nét về tôi</h3>
+                        <p>Tôi là <strong>Mai Hoàng Duy Khang</strong>,Tôi là một designer sáng tạo, đam mê xây dựng trải nghiệm hình ảnh trực quan và độc đáo. Với khả năng kết hợp thẩm mỹ và tính ứng dụng, tôi luôn hướng đến những thiết kế mang lại <strong>giá trị thực tiễn và thể hiện rõ nét bản sắc thương hiệu.</strong> Điểm mạnh của tôi là sự kết hợp giữa tính thẩm mỹ và chức năng, tạo ra những thiết kế không chỉ đẹp mà còn mang lại trải nghiệm tối ưu. Tôi luôn chú trọng lắng nghe, thấu hiểu mong muốn của khách hàng để đưa ra giải pháp thiết kế phù hợp và hiệu quả nhất.
+                        </p>
+                    </div>
+                    <div class="col-lg-6 reveal fade-right" :class="{active: activeSection === 'about'}">
+                        <div class="row">
+                            <div class="col-md-6 mb-4" v-for="(info, index) in personalInfo" :key="index">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas me-3" :class="info.icon"
+                                        style="color: var(--primary-color); font-size: 1.5rem;"></i>
+                                    <div>
+                                        <h5 class="mb-0">{{ info.label }}</h5>
+                                        <p class="mb-0">{{ info.value }}</p>
+                                    </div>
+									
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+		 <!-- Skills Section -->
+        <section id="skills" class="bg-light">
+            <div class="container">
+                <div class="section-header text-center reveal fade-bottom"
+                    :class="{active: activeSection === 'skills'}">
+                    <h2>KĨ NĂNG</h2>
+                    <p class="section-subtitle">Sáng tạo kết hợp cùng kỹ thuật – tạo nên những sản phẩm khác biệt.</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-10 reveal fade-bottom" :class="{active: activeSection === 'skills'}">
+                        <div class="row">
+                            <div class="col-md-6 col-lg-3 mb-4" v-for="(skill, index) in professionalSkills"
+                                :key="index">
+                                <div class="card border-0 shadow-sm h-100 skill-card">
+                                    <div class="card-body text-center">
+                                        <div class="mb-3" style="font-size: 2.5rem; color: var(--primary-color);">
+                                            <i :class="skill.icon"></i>
+                                        </div>
+                                        <h5>{{ skill.name }}</h5>
+                                        <p class="text-muted mb-3">{{ skill.description }}</p>
+
+                                        <ul class="skill-list">
+                                            <template v-for="(detail, i) in skill.details" :key="i">
+                                                <li v-if="detail.isHeader" class="skill-header">
+                                                    {{ detail.text }}
+                                                </li>
+                                                <li v-else class="has-bullet">
+                                                    {{ detail.text }}
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+		<!-- Portofolio Section -->
+        <section id="portofolio">
+            <div class="container">
+                <div class="section-header text-center reveal fade-bottom"
+                    :class="{active: activeSection === 'portofolio'}">
+                    <h2>DỰ ÁN</h2>
+                    <p class="section-subtitle">Một số dự án tiêu biểu mà tôi đã thực hiện.</p>
+                </div>
+                <div class="text-center mb-5 portofolio-filter-buttons reveal fade-bottom"
+                    :class="{active: activeSection === 'portofolio'}">
+                    <button class="btn btn-primary mx-1 my-1" @click="filterPortofolio('all')"
+                        :class="{'active': portofolioFilter === 'all'}">Tất cả</button>
+                    <button class="btn btn-primary mx-1 my-1" @click="filterPortofolio('web')"
+                        :class="{'active': portofolioFilter === 'web'}">Thiết kế web</button>
+                    <button class="btn btn-primary mx-1 my-1" @click="filterPortofolio('app')"
+                        :class="{'active': portofolioFilter === 'app'}">Thiết kế nhãn hàng</button>
+                    <button class="btn btn-primary mx-1 my-1" @click="filterPortofolio('graphic')"
+                        :class="{'active': portofolioFilter === 'graphic'}">Thiết kế poster phim/game</button>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-4 mb-4 reveal"
+                        :class="{'fade-left': index % 2 === 0, 'fade-right': index % 2 !== 0, active: activeSection === 'portofolio'}"
+                        v-for="(item, index) in filteredPortofolio" :key="index">
+                        <div class="portofolio-item">
+                            <div class="portofolio-image-container">
+                                <img :src="item.image" alt="item.altText" class="portofolio-img">
+                                <div class="portofolio-overlay">
+                                    <h4>{{ item.title }}</h4>
+                                    <p>{{ item.description }}</p>
+                                    <a :href="item.link" class="btn btn-light btn-sm mt-2">Xem dự án</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="bg-light">
+            <div class="container">
+                <div class="section-header text-center reveal fade-bottom"
+                    :class="{active: activeSection === 'experience'}">
+                    <h2>KINH NGHIỆM VÀ HỌC VẤN</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 reveal fade-left" :class="{active: activeSection === 'experience'}">
+                        <h3 class="mb-4">Kinh nghiệm</h3>
+                        <div class="timeline">
+                            <div class="timeline-item" v-for="(exp, index) in experience" :key="'exp'+index">
+                                <span class="timeline-date">{{ exp.period }}</span>
+                                <h5>{{ exp.position }}</h5>
+                                <p class="text-muted">{{ exp.company }}</p>
+                                <p>{{ exp.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 reveal fade-right" :class="{active: activeSection === 'experience'}">
+                        <h3 class="mb-4">Học vấn</h3>
+                        <div class="timeline">
+                            <div class="timeline-item" v-for="(edu, index) in education" :key="'edu'+index">
+                                <span class="timeline-date">{{ edu.period }}</span>
+                                <h5>{{ edu.degree }}</h5>
+                                <p class="text-muted">{{ edu.institution }}</p>
+                                <p>{{ edu.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+		 <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-header text-center reveal fade-bottom"
+                    :class="{active: activeSection === 'contact'}">
+                    <h2>LIÊN HỆ</h2>
+                    <p class="section-subtitle">Luôn sẵn sàng tham gia các dự án tự do và tìm kiếm cơ hội nghề nghiệp toàn thời gian.</p>
+                </div>
+                <div class="row">
+                    <div class="col-lg-5 mb-5 mb-lg-0 reveal fade-left" :class="{active: activeSection === 'contact'}">
+                        <h3 class="mb-4">Thông tin liên hệ</h3>
+                        <div class="contact-info">
+                            <div class="d-flex align-items-start mb-4">
+                                <i class="fas fa-map-marker-alt contact-icon"></i>
+                                <div>
+                                    <h5>Địa chỉ</h5>
+                                    <p class="mb-0">TP. Hồ Chí Minh, Việt Nam</p>
+                                </div>
+                            </div>
+							<div class="d-flex align-items-start mb-4">
+                                <i class="fas fa-phone contact-icon"></i>
+                                <div>
+                                    <h5>Số điện thoại</h5>
+                                    <p class="mb-0">093 1234 567</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start mb-4">
+                                <i class="fas fa-envelope contact-icon"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p class="mb-0">abcd@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5>Sẵn sàng nhận dự án freelance</h5>
+                            <p>Tôi sẵn sàng hợp tác trong các dự án thiết kế web và poster. Liên hệ ngay để cùng trao đổi chi tiết.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 reveal fade-right" :class="{active: activeSection === 'contact'}">
+                        <h3 class="mb-4">Gửi tin nhắn</h3>
+                        <form @submit.prevent="submitForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <input type="text" class="form-control" placeholder="Họ và tên" v-model="form.name"
+                                        required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <input type="email" class="form-control" placeholder="Email"
+                                        v-model="form.email" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <input type="whatsapp" class="form-control" placeholder="Tiêu đề"
+                                    v-model="form.whatsapp" required>
+                            </div>
+                            <div class="mb-4">
+                                <textarea class="form-control" rows="5" placeholder="Nội dung"
+                                    v-model="form.message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Gửi ngay</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center">
+            <div class="container">
+                <p class="mb-3">&copy; 2025 Khang Mai. All Rights Reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i
+                            class="fa-brands fa-discord"></i></a>
+                    <a href="#" class="social-icon"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+	<!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Vue.js -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.2.47/dist/vue.global.min.js"></script>
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    activeSection: 'home',
+                    portofolioFilter: 'all',
+                    form: {
+                        name: '',
+                        email: '',
+                        whatsapp: '',
+                        message: ''
+                    },
+                    personalInfo: [
+                        { label: 'Họ và tên', value: 'Mai Hoàng Duy Khang', icon: 'fa-user' },
+                        { label: 'Học vấn', value: 'Arena multimedia', icon: 'fa-graduation-cap' },
+                        { label: 'Email', value: 'abcd@gmail.com', icon: 'fa-envelope' },
+                        { label: 'Địa chỉ', value: 'TP. Hồ Chí Minh, Việt Nam', icon: 'fa-map-marker-alt' },
+                        { label: 'Part-time hoặc Full time', value: 'Sẵn sàng', icon: 'fa-check-circle' }
+
+
+                    ],
+                    professionalSkills: [
+                        {
+                            name: 'Thiết kế',
+                            description: 'Tôi đề cao sự đơn giản và rõ ràng trong cách tổ chức nội dung, bởi tôi tin rằng một bố cục gọn gàng sẽ giúp người dùng tiếp cận thông tin dễ dàng hơn.Tôi đặc biệt quan tâm đến từng chi tiết trong trải nghiệm và tương tác, nhằm mang đến cảm giác mượt mà, tự nhiên và thân thiện cho người dùng.',
+                            icon: 'fa-solid fa-palette',
+                            details: [
+                                { text: 'Các mảng thiết kế tôi đam mê:', isHeader: true },
+                                { text: 'Poster, Mockup, Web', isHeader: false },
+                                { text: 'Phần mêm thiết kế', isHeader: true },
+                                { text: 'Dreamweaver', isHeader: false },
+                                { text: 'Adobe Photoshop, Illustrator', isHeader: false },
+                            ]
+                        },
+                        {
+                            name: 'Thiết kế web',
+                            description: 'Tôi tin rằng một website tốt không chỉ cần đẹp mà còn phải dễ sử dụng và tối ưu trải nghiệm người dùng. Với sự kết hợp giữa thẩm mỹ và công nghệ, tôi tạo ra những giao diện hiện đại, trực quan và thân thiện. Mục tiêu của tôi là mang đến cho khách hàng những sản phẩm web vừa sáng tạo vừa hiệu quả.',
+                            icon: 'fa-solid fa-laptop-code',
+                            details: [
+                                { text: 'Công nghệ tôi sử dụng:', isHeader: true },
+                                { text: 'HTML, CSS, JavaScript', isHeader: false },
+                                { text: 'Kĩ năng:', isHeader: true },
+                                { text: 'Xây dựng và thiết kế website tương thích đa thiết bị', isHeader: false },
+                                { text: 'Tối ưu hiệu suất website, giúp tốc độ tải nhanh hơn và trải nghiệm mượt mà hơn.', isHeader: false },
+                            ]
+                        },
+                        {
+                            name: 'Phát triển web',
+                            description: 'Tôi phát triển website với giao diện hiện đại, dễ sử dụng, mang đến trải nghiệm người dùng tối ưu trên mọi thiết bị. Trong từng dự án, tôi luôn chú trọng đến hiệu suất, tính bảo mật, khả năng mở rộng và sự thân thiện với SEO. Mục tiêu của tôi là xây dựng những giải pháp web sáng tạo, hiệu quả và bền vững.',
+                            icon: 'fa-solid fa-gears',
+                            details: [
+                                { text: 'Công nghê tôi sử dụng:', isHeader: true },
+                                { text: 'Github', isHeader: false },
+                                { text: 'Kĩ năng:', isHeader: true },
+                                { text: 'Tối ưu hóa và lập chỉ mục truy vấn cơ sở dữ liệu', isHeader: false },
+                                { text: 'Triển khai ứng dụng với Netlify, Glitch, GitHub Pages', isHeader: false }
+
+                            ]
+                        },
+                        {
+                            name: 'Phân tích Insight',
+                            description: 'Tôi có kinh nghiệm trong việc phân tích hành vi và nhu cầu của khách hàng thông qua dữ liệu thực tế. Bằng cách khai thác insight, tôi giúp doanh nghiệp hiểu rõ hơn động lực và mong muốn ẩn sau quyết định mua hàng. Từ đó, có thể xây dựng chiến lược thiết kế, truyền thông và sản phẩm phù hợp hơn.',
+                            icon: 'fa-solid fa-atom',
+                            details: [
+                                { text: 'Công nghệ tôi sử dụng', isHeader: true },
+                                { text: 'Facebook Pixel / TikTok Pixel', isHeader: false },
+                                { text: 'Survey & Feedback Tools (Typeform, Google Forms)', isHeader: false },
+                                { text: 'Kĩ năng', isHeader: true },
+                                { text: 'Nghiên cứu thị trường', isHeader: false },
+                                { text: 'Tư duy phân tích & logic', isHeader: false }
+                            ]
+                        }
+                    ],
+                    portofolioItems: [
+                        {
+                            title: 'Valorant',
+                            category: 'graphic',
+                            image: 'img/phimgame3.jpg',
+                            altText: 'Poster game Valorant',
+                            description: 'Valorant là tựa game bắn súng chiến thuật 5v5 do Riot Games phát triển, kết hợp giữa lối chơi FPS và kỹ năng đặc trưng của từng nhân vật.',
+                       
+                        },
+                        {
+                            title: 'Nike',
+                            category: 'app',
+                            image: 'img/nike.jpg',
+                            altText: 'Poster Nike',
+                            description: 'Giày Nike kết hợp giữa thiết kế thời trang và công nghệ hiện đại, mang lại sự thoải mái tối đa. Với độ bền cao và phong cách năng động, Nike là lựa chọn hàng đầu cho thể thao và đời sống hàng ngày.',
+                            
+                        },
+                        {
+                            title: 'Sony Headphone',
+                            category: 'app',
+                            image: 'img/sony.jpg',
+                            altText: 'Poster Sony',
+                            description: 'Tai nghe Sony nổi bật với thiết kế hiện đại và nhiều tính năng thông minh. Sản phẩm mang đến trải nghiệm âm nhạc sống động, thoải mái và phù hợp cho cả công việc lẫn giải trí.',
+                            
+                        },
+						{
+                            title: 'Game Dashboard',
+                            category: 'web',
+                            image: 'img/webgame2.jpg',
+                            altText: 'web game Dashboard',
+                            description: 'Web game là trò chơi trực tuyến có thể chơi ngay trên trình duyệt mà không cần cài đặt, mang lại sự tiện lợi và dễ tiếp cận.',
+                            
+                        },
+						{
+                            title: 'Crowd',
+                            category: 'web',
+                            image: 'img/music.jpg',
+                            altText: 'web Crowd',
+                            description: 'Với giao diện thân thiện và chất lượng âm thanh cao, người dùng dễ dàng tìm kiếm và tận hưởng âm nhạc theo sở thích.',
+                            
+                        },
+                        {
+                            title: 'Peaky Blinders',
+                            category: 'graphic',
+                            image: 'img/peaky.jpg',
+                            altText: 'Poster Peaky Blinders',
+                            description: 'Bộ phim xoay quanh gia tộc Shelby đầy quyền lực, với những âm mưu, băng đảng và cuộc đấu tranh giành quyền lực khốc liệt.',
+                            
+                        }
+						
+                    ],
+                    experience: [
+                        {
+                            period: '2024 - 2025',
+                            position: 'Nhân viên thiết kế',
+                            company: 'Công ty ABC',
+                            description: 'Tôi có kinh nghiệm nhiều năm trong lĩnh vực thiết kế đồ họa và giao diện người dùng, tham gia vào các dự án từ thương hiệu, website cho đến ứng dụng di động. Tôi thành thạo các công cụ thiết kế hiện đại và luôn chú trọng đến trải nghiệm người dùng cũng như giá trị thẩm mỹ. Trong mỗi dự án, tôi không chỉ mang đến giải pháp sáng tạo mà còn đảm bảo tính ứng dụng và hiệu quả thực tế.'
+                        },
+                        {
+                            period: '2022-2023',
+                            position: 'Nhân viên kinh doanh',
+                            company: 'Công ty TNHH DEF',
+                            description: 'Tôi có kinh nghiệm trong lĩnh vực kinh doanh và bán hàng, từng làm việc với nhiều nhóm khách hàng khác nhau từ cá nhân đến doanh nghiệp. Tôi thành thạo kỹ năng tư vấn, đàm phán và chăm sóc khách hàng, luôn tập trung vào việc đạt chỉ tiêu doanh số và xây dựng mối quan hệ lâu dài. Với tinh thần cầu tiến và khả năng nắm bắt nhu cầu, tôi luôn mang đến giải pháp phù hợp cho từng khách hàng.'
+                        },
+                        {
+                            period: '2021-2022',
+                            position: 'Kiểm duyệt viên',
+                            company: 'Công ty TNHH Cosmos',
+                            description: 'Tôi có kinh nghiệm trong vai trò kiểm duyệt viên nội dung, đảm bảo thông tin và hình ảnh tuân thủ chính sách cũng như tiêu chuẩn cộng đồng. Tôi thành thạo kỹ năng đánh giá, phân tích và xử lý tình huống nhanh chóng, chính xác. Với sự cẩn trọng và tinh thần trách nhiệm cao, tôi luôn duy trì môi trường trực tuyến an toàn và tích cực cho người dùng.'
+                        }
+                    ],
+                    education: [
+                        {
+                            period: '2024 - Hiện tại',
+                            degree: 'Bằng cử nhân thiết kế',
+                            institution: 'Arena multimedia',
+                            description: 'Tôi tốt nghiệp Cử nhân Thiết kế, được trang bị nền tảng kiến thức vững chắc về mỹ thuật, tư duy sáng tạo và các công cụ thiết kế hiện đại.'
+                        },
+                        {
+                            period: '2019 - 2023',
+                            degree: 'Bằng cử nhân Ngôn ngữ Anh',
+                            institution: 'Đại học Hutech',
+                            description: 'Tôi tốt nghiệp Cử nhân Ngôn ngữ Anh với nền tảng vững chắc về ngôn ngữ, văn hóa và kỹ năng giao tiếp quốc tế. Quá trình học tập giúp tôi rèn luyện khả năng dịch thuật, viết học thuật, cũng như kỹ năng giao tiếp linh hoạt trong môi trường đa văn hóa. Đây là hành trang quan trọng để tôi phát triển sự nghiệp trong lĩnh vực ngôn ngữ và truyền thông.'
+                        }
+                    ]
+                }
+            },
+            computed: {
+                filteredPortofolio() {
+                    if (this.portofolioFilter === 'all') {
+                        return this.portofolioItems;
+                    }
+                    return this.portofolioItems.filter(item => item.category === this.portofolioFilter);
+                }
+            },
+            methods: {
+                setActive(section) {
+                    this.activeSection = section;
+                },
+                filterPortofolio(category) {
+                    this.portofolioFilter = category;
+                },
+                submitForm() {
+                    // In a real app, you would send the form data to a server
+                    alert(`Thank you, ${this.form.name}! Your message has been sent.`);
+                    this.form = {
+                        name: '',
+                        email: '',
+                        whatsapp: '',
+                        message: ''
+                    };
+                },
+                handleScroll() {
+                    const sections = ['home', 'about', 'skills', 'portofolio', 'experience', 'contact'];
+                    const scrollPosition = window.scrollY + 100;
+
+                    for (const section of sections) {
+                        const element = document.getElementById(section);
+                        if (element) {
+                            const offsetTop = element.offsetTop;
+                            const offsetHeight = element.offsetHeight;
+
+                            if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                                this.activeSection = section;
+                                break;
+                            }
+                        }
+                    }
+
+                    // Navbar background change on scroll
+                    const navbar = document.querySelector('.navbar');
+                    if (window.scrollY > 100) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+
+                    // Scroll reveal animation
+                    const reveals = document.querySelectorAll('.reveal');
+                    for (let i = 0; i < reveals.length; i++) {
+                        const windowHeight = window.innerHeight;
+                        const revealTop = reveals[i].getBoundingClientRect().top;
+                        const revealPoint = 150;
+
+                        if (revealTop < windowHeight - revealPoint) {
+                            reveals[i].classList.add('active');
+                        }
+                    }
+                }
+            },
+            mounted() {
+                window.addEventListener('scroll', this.handleScroll);
+                this.handleScroll(); // Initialize on load
+
+                // Custom cursor functionality
+                const cursor = document.querySelector('.cursor');
+                const cursorFollower = document.querySelector('.cursor-follower');
+
+                // Only initialize cursor if not on a touch device
+                if (window.matchMedia("(pointer: fine)").matches) {
+                    document.addEventListener('mousemove', (e) => {
+                        cursor.style.left = e.clientX + 'px';
+                        cursor.style.top = e.clientY + 'px';
+
+                        // Follower cursor with slight delay
+                        setTimeout(() => {
+                            cursorFollower.style.left = e.clientX + 'px';
+                            cursorFollower.style.top = e.clientY + 'px';
+                        }, 100);
+                    });
+
+                    // Click effect
+                    document.addEventListener('click', () => {
+                        cursor.style.transform = 'translate(-50%, -50%) scale(0.7)';
+                        cursorFollower.style.transform = 'translate(-50%, -50%) scale(1.3)';
+
+                        setTimeout(() => {
+                            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                            cursorFollower.style.transform = 'translate(-50%, -50%) scale(1)';
+                        }, 100);
+                    });
+                } else {
+                    // Remove cursor elements on touch devices
+                    if (cursor) cursor.remove();
+                    if (cursorFollower) cursorFollower.remove();
+                }
+            },
+            beforeUnmount() {
+                window.removeEventListener('scroll', this.handleScroll);
+            }
+        }).mount('#app');
+    </script>
+
+
+
+<body>
+</body>
+</html>
